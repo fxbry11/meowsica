@@ -1,0 +1,53 @@
+{
+  "name": "meowsica",
+  "version": "1.1.0",
+  "description": "Un pequeño mundo de melodías",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish never",
+    "release": "electron-builder --win nsis --publish always"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "discord-rpc": "^4.0.1",
+    "music-metadata": "^12.3.2",
+    "electron-updater": "^6.3.9"
+  },
+  "build": {
+    "appId": "com.chrislody.player",
+    "productName": "Meowsica",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!dist/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/chrislody.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Meowsica"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "TU_USUARIO_DE_GITHUB",
+        "repo": "meowsica"
+      }
+    ]
+  }
+}

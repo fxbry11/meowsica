@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEOWSICA</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="renderer.js" defer></script>
+</head>
+
+<body>
+  <div class="aero-bubbles" aria-hidden="true">
+  <span class="aero-bubble bubble-1"></span>
+  <span class="aero-bubble bubble-2"></span>
+  <span class="aero-bubble bubble-3"></span>
+  <span class="aero-bubble bubble-4"></span>
+  <span class="aero-bubble bubble-5"></span>
+  <span class="aero-bubble bubble-6"></span>
+</div>
+  
+<!-- BARRA SUPERIOR PERSONALIZADA -->
+<div class="chrislody-titlebar">
+
+  <div class="titlebar-brand">
+    <img
+      src="assets/chrislody.ico"
+      alt=""
+      class="titlebar-icon"
+    >
+
+    <span>✦ MEOWSICA ✦</span>
+  </div>
+
+  <div class="titlebar-controls">
+
+    <button
+      type="button"
+      id="window-minimize"
+      aria-label="Minimizar ventana"
+      title="Minimizar"
+    >─</button>
+
+    <button
+      type="button"
+      id="window-maximize"
+      aria-label="Maximizar ventana"
+      title="Maximizar"
+    >□</button>
+
+    <button
+      type="button"
+      id="window-close"
+      aria-label="Cerrar ventana"
+      title="Cerrar"
+    >×</button>
+
+  </div>
+
+</div>
+
+<script>
+  document.getElementById('window-minimize')
+    .addEventListener('click', () => {
+      window.chrislody.minimizeWindow();
+    });
+
+  document.getElementById('window-maximize')
+    .addEventListener('click', () => {
+      window.chrislody.maximizeWindow();
+    });
+
+  document.getElementById('window-close')
+    .addEventListener('click', () => {
+      window.chrislody.closeWindow();
+    });
+</script>
+
+
+    <div class="dream-decor" aria-hidden="true">
+  <div class="dream-mushroom mushroom-left">
+    <div class="mushroom-cap"></div>
+    <div class="mushroom-stem"></div>
+  </div>
+
+  <div class="dream-mushroom mushroom-right">
+    <div class="mushroom-cap"></div>
+    <div class="mushroom-stem"></div>
+  </div>
+
+  <span class="dream-symbol symbol-one">✳</span>
+  <span class="dream-symbol symbol-two">✦</span>
+  <span class="dream-symbol symbol-three">✿</span>
+  <span class="dream-symbol symbol-four">✧</span>
+</div>
+
+  <header>
+  <h1>✦ MEOWSICA ✦</h1>
+  </header>
+
+  <main>
+
+    <!-- REPRODUCTOR MUSICAL -->
+    <section class="player" id="player">
+
+      <!-- INFORMACIÓN Y CONTROLES -->
+      <div class="song-info">
+
+        <h2 id="song-title">
+          Ninguna canción seleccionada
+        </h2>
+
+        <p id="song-artist">
+          Agrega música para comenzar ♡
+        </p>
+
+        <!-- PROGRESO Y VOLUMEN -->
+        <div class="timeline">
+
+          <span id="current-time">0:00</span>
+
+          <input
+            type="range"
+            id="progress"
+            min="0"
+            max="100"
+            value="0"
+          >
+
+          <span id="duration">0:00</span>
+
+          <div class="volume">
+            <span>♫</span>
+
+            <input
+              type="range"
+              id="volume"
+              min="0"
+              max="100"
+              value="70"
+            >
+          </div>
+
+        </div>
+
+        <!-- BOTONES MUSICALES -->
+        <div class="controls">
+
+          
+<button id="shuffle" title="Aleatorio">
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="m18 14 4 4-4 4"/>
+    <path d="m18 2 4 4-4 4"/>
+    <path d="M2 18h2.5a6 6 0 0 0 5-3l5-8a6 6 0 0 1 5-3H22"/>
+    <path d="M2 6h2.5a6 6 0 0 1 5 3l1 1.5"/>
+    <path d="m14 14 .5 1a6 6 0 0 0 5 3H22"/>
+  </svg>
+</button>
+
+
+          <button id="previous" title="Anterior">
+            ⏮
+          </button>
+
+          <button id="play" class="play" title="Reproducir">
+            ▶
+          </button>
+
+          <button id="next" title="Siguiente">
+            ⏭
+          </button>
+
+          <button id="favorite" title="Favorito">
+            ♡
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- PORTADA A LA DERECHA -->
+      <div class="album-cover" id="album-cover">
+        ♫
+      </div>
+
+    </section>
+
+    <!-- BIBLIOTECA MUSICAL -->
+    <section class="library">
+
+      <div class="library-header">
+
+        <h2>Tu biblioteca</h2>
+
+       
+<div class="add-menu-container">
+
+  <button
+    class="add"
+    id="add-button"
+    title="Agregar música"
+    aria-label="Agregar música"
+    aria-expanded="false"
+  >
+    ＋
+  </button>
+
+  <div class="add-menu" id="add-menu" hidden>
+
+    <p class="add-menu-title">✧ Agregar música</p>
+
+    <button id="add-songs-option" type="button">
+      ♫ Agregar canciones
+    </button>
+
+    <button id="add-folder-option" type="button">
+      📁 Agregar carpeta
+    </button>
+
+    <button id="remove-folder-option" type="button">
+      🗑 Quitar carpeta
+    </button>
+
+  </div>
+
+</div>
+
+
+      </div>
+
+      <!-- BUSCADOR -->
+      <div class="search-box">
+
+        <span>⌕</span>
+
+        <input
+          type="search"
+          id="search"
+          placeholder="Buscar canciones, artistas, álbumes..."
+        >
+
+      </div>
+
+      <!-- PESTAÑAS -->
+      <nav id="tabs">
+
+        <button class="active" data-tab="all">
+  Inicio
+</button>
+
+        <button data-tab="albums">
+          Álbumes
+        </button>
+
+        <button data-tab="songs">
+          Canciones
+        </button>
+
+        <button data-tab="playlists">
+          Playlists
+        </button>
+
+        <button data-tab="favorites">
+          Favoritos
+        </button>
+<button data-tab="stats">
+  Estadísticas ♡
+</button>
+      </nav>
+
+      <!-- CONTENIDO DE LA BIBLIOTECA -->
+      <div class="placeholder" id="library-content">
+        Tus canciones aparecerán aquí ♡
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- IMPORTACIÓN DE MÚSICA -->
+  <input
+    type="file"
+    id="file-input"
+    accept=".mp3,audio/*"
+    multiple
+    hidden
+  >
+
+  <!-- REPRODUCTOR DE AUDIO -->
+  <audio id="audio"></audio>
+
+</body>
+</html>

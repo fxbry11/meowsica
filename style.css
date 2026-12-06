@@ -1,0 +1,2466 @@
+
+/* ==========================================
+   CHRISLODY — DREAMCORE EDITION
+   CSS ORGANIZADO
+   ========================================== */
+
+/* 1. PALETA DE COLORES */
+
+:root {
+  --blue: #91B8EB;
+  --light-blue: #B8D8FF;
+  --deep-blue: #536D9D;
+  --lavender: #B4A0DB;
+  --pink: #F3A5BE;
+  --mint: #78B7A0;
+  --text: #526A91;
+  --muted: #8198B7;
+  --white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  font-family: "Segoe UI", sans-serif;
+  color: var(--text);
+
+  background:
+    radial-gradient(
+      ellipse 45% 30% at 18% 22%,
+      rgba(239, 248, 255, .95),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 40% 28% at 85% 30%,
+      rgba(201, 226, 255, .85),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 50% 35% at 50% 90%,
+      rgba(180, 160, 219, .65),
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      #91B8EB 0%,
+      #B8D8FF 38%,
+      #91B8EB 70%,
+      #B4A0DB 100%
+    );
+
+  background-attachment: fixed;
+}
+
+/* 2. NUBES Y ESTRELLAS */
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::before {
+  background:
+    radial-gradient(
+      ellipse 28% 12% at 8% 48%,
+      rgba(255,255,255,.65),
+      transparent 95%
+    ),
+    radial-gradient(
+      ellipse 32% 15% at 92% 24%,
+      rgba(255,255,255,.55),
+      transparent 95%
+    );
+
+  filter: blur(25px);
+  animation: dreamBreathing 14s ease-in-out infinite alternate;
+}
+
+body::after {
+  background-image:
+    radial-gradient(circle, #fff 1.5px, transparent 2px),
+    radial-gradient(circle, #e8dcff 1px, transparent 2px);
+
+  background-size: 220px 220px, 310px 290px;
+  opacity: .45;
+}
+
+@keyframes dreamBreathing {
+  from {
+    opacity: .6;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* 3. ENCABEZADO */
+
+header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 22px;
+}
+
+header h1 {
+  margin: 0;
+  font-family: "Trebuchet MS", sans-serif;
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--lavender);
+
+  text-shadow:
+    2px 3px 0 var(--deep-blue),
+    0 0 18px rgba(180,160,219,.55);
+}
+
+header h1:hover {
+  text-shadow:
+    2px 3px 0 var(--deep-blue),
+    0 0 26px rgba(180,160,219,.8);
+}
+
+/* Sin frase debajo del título */
+header::after {
+  content: none;
+  display: none;
+}
+
+/* 4. ESTRUCTURA PRINCIPAL */
+
+main {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px 45px;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  font-size: 20px;
+}
+
+/* 5. REPRODUCTOR */
+
+.player {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 260px;
+  align-items: center;
+  gap: 35px;
+  padding: 35px;
+
+  background: rgba(232,242,255,.85);
+  border: 2px solid rgba(255,255,255,.9);
+  border-radius: 30px;
+
+  box-shadow: 0 24px 55px rgba(54,86,145,.23);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.song-info {
+  min-width: 0;
+  width: 100%;
+}
+
+.song-info h2 {
+  font-size: 34px;
+  margin: 0 0 10px;
+  color: var(--deep-blue);
+  letter-spacing: -.5px;
+}
+
+.song-info p {
+  color: var(--muted);
+}
+
+/* 6. PORTADA */
+
+.album-cover {
+  width: 260px;
+  height: 260px;
+  min-width: 0;
+  grid-column: 2;
+  grid-row: 1;
+
+  display: grid;
+  place-items: center;
+
+  border: 5px solid white;
+  border-radius: 24px;
+  overflow: hidden;
+
+  background: linear-gradient(
+    145deg,
+    var(--light-blue),
+    var(--lavender)
+  );
+
+  color: white;
+  font-size: 80px;
+
+  box-shadow:
+    0 15px 35px rgba(40,55,91,.2),
+    0 0 35px rgba(243,165,190,.2);
+}
+
+/* 7. PROGRESO Y VOLUMEN */
+
+.timeline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 30px 0 20px;
+
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.timeline input {
+  min-width: 0;
+}
+
+.timeline #progress {
+  flex: 1;
+}
+
+.timeline .volume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.timeline .volume input {
+  width: 75px;
+}
+
+.timeline .volume span {
+  font-size: 17px;
+  color: var(--deep-blue);
+}
+
+input[type="range"] {
+  accent-color: var(--lavender);
+  cursor: pointer;
+}
+
+/* 8. CONTROLES MUSICALES */
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+
+  border: 1px solid #D0E3FF;
+  border-radius: 15px;
+
+  background: linear-gradient(
+    180deg,
+    #FFFFFF,
+    #DCEcff
+  );
+
+  color: var(--deep-blue);
+  box-shadow: 0 4px 0 #A8C7ED;
+
+  transition:
+    transform .18s ease,
+    box-shadow .18s ease,
+    background .18s ease;
+}
+
+.controls button:hover {
+  transform: translateY(-2px);
+  background: #C9E1FF;
+}
+
+.controls button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #A8C7ED;
+}
+
+.controls .play,
+.controls #play {
+  width: 59px;
+  height: 59px;
+  border-radius: 20px;
+
+  background: linear-gradient(
+    180deg,
+    #A9CEFF,
+    #7EADEE
+  );
+
+  color: white;
+  font-size: 25px;
+  box-shadow: 0 5px 0 #628AC7;
+}
+
+.controls .play:hover,
+.controls #play:hover {
+  background: #A6C5F6;
+}
+
+.controls button.enabled,
+#repeat-button.enabled {
+  background: linear-gradient(
+    145deg,
+    #D4C5FF,
+    #B6D2FF
+  );
+
+  color: var(--deep-blue);
+  border-color: #C7B9ED;
+}
+
+/* 9. BIBLIOTECA */
+
+.library {
+  position: relative;
+  margin-top: 45px;
+  padding: 26px;
+
+  background: rgba(232,242,255,.85);
+  border: 2px solid rgba(255,255,255,.9);
+  border-radius: 30px;
+
+  box-shadow: 0 24px 55px rgba(54,86,145,.19);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.library-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.library-header h2 {
+  color: var(--deep-blue);
+}
+
+.library-header h2::before {
+  content: "✧ ";
+  color: var(--lavender);
+}
+
+/* 10. BOTÓN + */
+
+.add {
+  width: 45px;
+  height: 45px;
+  border: 2px solid white;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    145deg,
+    #C9DCFF,
+    #B6C9FA
+  );
+
+  box-shadow: 0 4px 0 #A2BCE7;
+  transition: transform .2s ease;
+}
+
+.add:hover {
+  transform: translateY(-2px) rotate(8deg);
+}
+
+/* Menú desplegable */
+
+.add-menu-container {
+  position: relative;
+}
+
+.add-menu[hidden] {
+  display: none;
+}
+
+.add-menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  z-index: 100;
+
+  width: 230px;
+  padding: 14px;
+
+  border: 2px solid white;
+  border-radius: 20px;
+
+  background: #F9FAFF;
+  box-shadow: 0 12px 30px rgba(82,106,145,.18);
+}
+
+.add-menu-title {
+  margin: 4px 8px 12px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #7891B5;
+}
+
+.add-menu button {
+  display: block;
+  width: 100%;
+  padding: 13px 12px;
+  margin-top: 5px;
+
+  border-radius: 12px;
+  background: transparent;
+
+  text-align: left;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.add-menu button:hover {
+  background: #E5EFFF;
+}
+
+/* 11. BUSCADOR */
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 13px 20px;
+  margin-top: 20px;
+
+  background: rgba(255,255,255,.9);
+  border: 1px solid #D1E4FF;
+  border-radius: 18px;
+}
+
+.search-box:focus-within {
+  border-color: var(--blue);
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+
+  font: inherit;
+  background: transparent;
+  color: var(--text);
+}
+
+/* 12. PESTAÑAS */
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+nav button {
+  padding: 12px 22px;
+  border: 1px solid #E3EAFF;
+  border-radius: 16px;
+
+  background: rgba(255,255,255,.85);
+  color: #7891B5;
+
+  font-size: 15px;
+  box-shadow: 0 3px 0 #DCE6F8;
+
+  transition: transform .2s ease;
+}
+
+nav button:hover {
+  transform: translateY(-2px);
+  background: #EDF4FF;
+}
+
+nav button.active {
+  background: #C1DCFF;
+  color: #456B9E;
+  border-color: white;
+  font-weight: 650;
+}
+
+/* 13. LISTA DE CANCIONES */
+
+.placeholder {
+  min-height: 145px;
+  padding: 25px;
+
+  background: rgba(255,255,255,.8);
+  border: 1px solid #E9EEFF;
+  border-radius: 22px;
+
+  text-align: center;
+  color: var(--muted);
+}
+
+.song-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 12px 16px;
+  border-bottom: 1px solid #E6EDFA;
+
+  text-align: left;
+  transition: background .2s ease;
+}
+
+.song-row:last-child {
+  border-bottom: none;
+}
+
+.song-row:hover {
+  background: #EEF5FF;
+  border-radius: 12px;
+}
+
+.song-row.selected {
+  background: #E1EBFF;
+  border-radius: 12px;
+}
+
+.song-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.song-row-info small {
+  color: var(--muted);
+}
+
+.song-row button {
+  padding: 8px;
+}
+
+.song-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.song-actions button {
+  font-size: 18px;
+}
+
+/* 14. ÁLBUMES */
+
+.albums-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(150px,1fr)
+  );
+
+  gap: 22px;
+  text-align: left;
+}
+
+.album-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+
+  min-width: 0;
+  text-align: left;
+  font-size: 14px;
+}
+
+.album-card-cover {
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+
+  border: 3px solid white;
+  border-radius: 20px;
+
+  background: linear-gradient(
+    145deg,
+    var(--blue),
+    var(--lavender)
+  );
+
+  color: white;
+  font-size: 48px;
+
+  box-shadow: 0 7px 15px rgba(99,135,190,.12);
+  transition: transform .2s ease;
+}
+
+.album-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.album-card:hover .album-card-cover {
+  transform: translateY(-4px);
+}
+
+.album-card strong,
+.album-card small {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.album-card small {
+  color: var(--muted);
+}
+
+.album-back {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--deep-blue);
+  font-size: 14px;
+}
+
+/* 15. PLAYLISTS */
+
+.create-playlist {
+  margin-bottom: 20px;
+  padding: 12px 20px;
+
+  border: 1px solid white;
+  border-radius: 18px;
+
+  background: linear-gradient(
+    145deg,
+    #C8D9FF,
+    #DCD0FF
+  );
+
+  color: var(--text);
+  font-size: 14px;
+}
+
+.create-playlist:hover {
+  background: #C1DCFF;
+}
+
+.playlist-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+  background: rgba(38,58,91,.35);
+}
+
+.playlist-modal {
+  width: 100%;
+  max-width: 380px;
+  padding: 30px;
+
+  border: 2px solid #E4EAFF;
+  border-radius: 24px;
+
+  background: white;
+  text-align: center;
+
+  box-shadow: 0 20px 55px rgba(82,106,145,.18);
+}
+
+.playlist-modal h3 {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-size: 24px;
+}
+
+.playlist-modal p {
+  margin-bottom: 22px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.playlist-modal input {
+  width: 100%;
+  padding: 14px 16px;
+
+  border: 2px solid #DCEAFF;
+  border-radius: 14px;
+  outline: none;
+
+  font: inherit;
+  color: var(--text);
+}
+
+.playlist-modal input:focus {
+  border-color: var(--blue);
+}
+
+.playlist-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.playlist-modal-actions button {
+  padding: 12px 20px;
+  border-radius: 14px;
+
+  background: #EDF4FF;
+  font-size: 14px;
+}
+
+.playlist-modal-actions .playlist-save {
+  background: linear-gradient(
+    145deg,
+    #C8D9FF,
+    #DCD0FF
+  );
+}
+
+.playlist-option {
+  display: block;
+  width: 100%;
+
+  padding: 13px;
+  margin: 8px 0;
+
+  border-radius: 14px;
+  background: #EDF4FF;
+
+  font-size: 14px;
+  text-align: left;
+}
+
+.playlist-option:hover {
+  background: #D9E9FF;
+}
+
+.playlist-cancel {
+  margin-top: 15px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.playlist-count {
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.song-row[title="Abrir playlist"]:hover {
+  background: #EEF5FF;
+  border-radius: 12px;
+}
+
+.remove-from-playlist {
+  padding: 4px 10px;
+  border-radius: 10px;
+  color: #C27D9B;
+  font-size: 24px;
+}
+
+.remove-from-playlist:hover {
+  background: #FFE8F1;
+  color: #A94D76;
+}
+
+/* 16. DECORACIONES DREAMCORE */
+
+.dream-decor {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dream-mushroom {
+  position: absolute;
+  width: 110px;
+  height: 130px;
+  opacity: .8;
+
+  filter: drop-shadow(
+    0 10px 12px rgba(40,55,91,.2)
+  );
+
+  animation: mushroomFloat 8s ease-in-out infinite;
+}
+
+.mushroom-left {
+  left: 3%;
+  bottom: 9%;
+  transform: rotate(-12deg);
+}
+
+.mushroom-right {
+  right: 3%;
+  top: 28%;
+  transform: rotate(12deg) scale(.8);
+  animation-delay: -4s;
+}
+
+.mushroom-cap {
+  position: absolute;
+  top: 10px;
+  left: 5px;
+
+  width: 100px;
+  height: 65px;
+
+  border: 3px solid var(--deep-blue);
+  border-radius: 70% 70% 25% 25%;
+
+  background:
+    radial-gradient(
+      circle at 25% 45%,
+      white 0 8px,
+      transparent 9px
+    ),
+    radial-gradient(
+      circle at 65% 25%,
+      white 0 10px,
+      transparent 11px
+    ),
+    radial-gradient(
+      circle at 80% 70%,
+      white 0 6px,
+      transparent 7px
+    ),
+    linear-gradient(
+      145deg,
+      var(--pink),
+      #C889C2
+    );
+
+  z-index: 2;
+}
+
+.mushroom-stem {
+  position: absolute;
+  top: 58px;
+  left: 40px;
+
+  width: 36px;
+  height: 70px;
+
+  border: 3px solid var(--deep-blue);
+  border-radius: 10px 10px 20px 20px;
+
+  background: linear-gradient(
+    90deg,
+    #FFF6E9,
+    #D7C5E5
+  );
+}
+
+.dream-symbol {
+  position: absolute;
+  font-size: 32px;
+  opacity: .7;
+
+  color: #E7F3FF;
+  text-shadow:
+    2px 2px 0 #688BC4,
+    0 0 15px rgba(255,255,255,.8);
+
+  animation: symbolFloat 7s ease-in-out infinite;
+}
+
+.symbol-one {
+  top: 18%;
+  left: 5%;
+}
+
+.symbol-two {
+  top: 65%;
+  right: 5%;
+  animation-delay: -2s;
+}
+
+.symbol-three {
+  bottom: 10%;
+  right: 12%;
+  color: var(--mint);
+  animation-delay: -4s;
+}
+
+.symbol-four {
+  top: 42%;
+  left: 2%;
+  animation-delay: -1s;
+}
+
+@keyframes mushroomFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -13px;
+  }
+}
+
+@keyframes symbolFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(8deg);
+  }
+}
+
+/* 17. VENTANAS PEQUEÑAS */
+
+@media (max-width: 850px) {
+  main {
+    padding: 15px;
+  }
+
+  .player {
+    grid-template-columns: minmax(0,1fr) 180px;
+    gap: 20px;
+    padding: 24px;
+  }
+
+  .album-cover {
+    width: 180px;
+    height: 180px;
+  }
+
+  .song-info h2 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .dream-mushroom,
+  .dream-symbol {
+    display: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .player {
+    grid-template-columns: minmax(0,1fr) 120px;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .album-cover {
+    width: 120px;
+    height: 120px;
+  }
+
+  .song-info h2 {
+    font-size: 20px;
+  }
+
+  .timeline .volume input {
+    width: 45px;
+  }
+
+  .library {
+    padding: 16px;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .controls button {
+    width: 37px;
+    height: 37px;
+  }
+
+  .controls .play,
+  .controls #play {
+    width: 49px;
+    height: 49px;
+  }
+}
+
+/* 18. ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .dream-mushroom,
+  .dream-symbol {
+    animation: none;
+  }
+
+  .controls button,
+  nav button,
+  .album-card-cover,
+  .add {
+    transition: none;
+  }
+}
+
+/* BOTONES DE VENTANA A LA IZQUIERDA */
+
+.chrislody-titlebar {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+.titlebar-controls {
+  flex-direction: row;
+  margin-left: 8px;
+  margin-right: 14px;
+  gap: 5px;
+  align-items: center;
+}
+
+.titlebar-controls button {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 13px;
+  line-height: 22px;
+  text-align: center;
+  padding: 0;
+}
+
+#window-close {
+  background: #F3A5BE;
+  color: #536D9D;
+}
+
+#window-minimize {
+  background: #B8D8FF;
+  color: #536D9D;
+}
+
+#window-maximize {
+  background: #78B7A0;
+  color: #536D9D;
+}
+
+.titlebar-controls button:hover {
+  filter: brightness(1.08);
+}
+
+.titlebar-brand {
+  padding-left: 0;
+}
+
+/* ==========================================
+   CHRISLODY — AJUSTES FINALES DE VENTANA
+   ========================================== */
+
+/* Barra superior */
+.chrislody-titlebar {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  height: 43px;
+}
+
+/* Nombre e ícono a la izquierda */
+.titlebar-brand {
+  padding-left: 16px;
+}
+
+/* Botones en la esquina superior derecha */
+.titlebar-controls {
+  margin-left: auto;
+  margin-right: 12px;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Mantener los botones circulares */
+.titlebar-controls button {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  padding: 0;
+}
+
+/* Ocultar barras de desplazamiento */
+html,
+body {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================
+   CHRISLODY — POSICIÓN DEFINITIVA DE BOTONES
+   ========================================== */
+
+/* Barra fija en la parte superior */
+.chrislody-titlebar {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+
+  width: 100% !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  box-sizing: border-box !important;
+
+  padding: 0 16px !important;
+}
+
+/* Nombre e ícono a la izquierda */
+.chrislody-titlebar .titlebar-brand {
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Botones siempre arriba a la derecha */
+.chrislody-titlebar .titlebar-controls {
+  position: absolute !important;
+  top: 0 !important;
+  right: 16px !important;
+  left: auto !important;
+
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  height: 48px !important;
+  width: auto !important;
+  gap: 9px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  -webkit-app-region: no-drag;
+}
+
+/* Botones un poco más grandes */
+.chrislody-titlebar .titlebar-controls button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 29px !important;
+  height: 29px !important;
+  min-width: 29px !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 50% !important;
+
+  font-size: 16px !important;
+  line-height: 1 !important;
+  cursor: pointer;
+}
+
+/* Colores pastel */
+#window-minimize {
+  background: #B8D8FF !important;
+  color: #536D9D !important;
+}
+
+#window-maximize {
+  background: #78B7A0 !important;
+  color: #536D9D !important;
+}
+
+#window-close {
+  background: #F3A5BE !important;
+  color: #536D9D !important;
+}
+
+/* Efecto al pasar el mouse */
+.chrislody-titlebar .titlebar-controls button:hover {
+  filter: brightness(1.08);
+  transform: scale(1.08);
+}
+
+/* ==========================================
+   CHRISLODY — TIPOGRAFÍA KAWAII
+   ========================================== */
+
+@font-face {
+  font-family: "Fredoka";
+  src: url("fonts/Fredoka.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+/* TÍTULO PRINCIPAL */
+header h1 {
+  font-family: "Fredoka", sans-serif !important;
+  font-size: 38px !important;
+  font-weight: 600 !important;
+  letter-spacing: 2px !important;
+
+  color: #8B78BC !important;
+
+  text-shadow:
+    2px 3px 0 #536D9D,
+    0 5px 12px rgba(83, 109, 157, 0.16) !important;
+}
+
+/* TÍTULO DE LA BARRA SUPERIOR */
+.chrislody-titlebar .titlebar-brand {
+  font-family: "Fredoka", sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  letter-spacing: 1px !important;
+
+  color: #7769A8 !important;
+  text-shadow:
+    1px 1px 0 rgba(255,255,255,0.7) !important;
+}
+/* CHRISLODY - ESTADÍSTICAS DREAMCORE */
+
+.stats-content {
+  padding: 25px;
+  text-align: left;
+}
+
+/* ==========================================
+   CHRISLODY - ESTADÍSTICAS ♡
+   ========================================== */
+
+#library-content.stats-content {
+  padding: 26px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* Encabezado */
+
+.stats-header {
+  margin-bottom: 28px;
+}
+
+.stats-header h2 {
+  margin: 0 0 8px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 28px;
+  color: #536D9D;
+}
+
+.stats-header p {
+  margin: 0;
+  font-size: 14px;
+  color: #8198B7;
+}
+
+/* Tarjetas de resumen */
+
+.stats-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.stats-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 25px;
+  border: 2px solid #FFFFFF;
+  border-radius: 22px;
+
+  background: linear-gradient(135deg, #E5F0FF, #EDE5FF);
+  box-shadow: 0 8px 20px rgba(83, 109, 157, 0.10);
+}
+
+.stats-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 45px;
+  height: 45px;
+  border-radius: 15px;
+
+  background: #FFFFFF;
+  color: #8B78BC;
+  font-size: 25px;
+}
+
+.stats-card strong {
+  font-family: "Fredoka", sans-serif;
+  font-size: 32px;
+  color: #536D9D;
+}
+
+.stats-card small {
+  font-size: 14px;
+  color: #8198B7;
+}
+
+/* Rankings */
+
+.stats-rankings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stats-ranking {
+  min-width: 0;
+  padding: 22px;
+  border: 2px solid #FFFFFF;
+  border-radius: 22px;
+
+  background: #F7FAFF;
+  box-shadow: 0 8px 20px rgba(83, 109, 157, 0.08);
+}
+
+.stats-ranking h3 {
+  margin: 0 0 24px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 19px;
+  color: #536D9D;
+}
+
+.stats-ranking-row {
+  margin-bottom: 20px;
+}
+
+.stats-ranking-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.stats-ranking-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.stats-position {
+  flex-shrink: 0;
+  font-family: "Fredoka", sans-serif;
+  font-size: 20px;
+  color: #B4A0DB;
+}
+
+.stats-ranking-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.stats-ranking-info strong {
+  font-size: 14px;
+  color: #536D9D;
+  overflow-wrap: anywhere;
+}
+
+.stats-ranking-info small {
+  font-size: 12px;
+  color: #8198B7;
+}
+
+.stats-ranking-count {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: #8198B7;
+}
+
+/* Barras de progreso */
+
+.stats-progress-track {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #E2EAFF;
+}
+
+.stats-progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(
+    90deg,
+    #91B8EB,
+    #B4A0DB,
+    #F3A5BE
+  );
+  transition: width 0.3s ease;
+}
+
+.stats-empty {
+  padding: 20px 0;
+  text-align: center;
+  font-size: 13px;
+  color: #8198B7;
+}
+
+/* Adaptación a ventanas pequeñas */
+
+@media (max-width: 850px) {
+  .stats-rankings {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .stats-cards {
+    grid-template-columns: 1fr;
+  }
+
+  #library-content.stats-content {
+    padding: 16px;
+  }
+}
+
+/* ==========================================
+   CHRISLODY - INICIO MUSICAL
+   ========================================== */
+
+#library-content.home-content {
+  padding: 24px;
+  text-align: left;
+}
+
+.home-header {
+  margin-bottom: 30px;
+}
+
+.home-header h2 {
+  margin: 0 0 7px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 29px;
+  color: #536D9D;
+}
+
+.home-header p {
+  margin: 0;
+  color: #8198B7;
+  font-size: 14px;
+}
+
+.home-section {
+  margin-bottom: 32px;
+}
+
+.home-section:last-child {
+  margin-bottom: 0;
+}
+
+.home-section-title {
+  margin: 0 0 16px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 21px;
+  color: #536D9D;
+}
+
+.home-empty {
+  padding: 20px;
+  border: 1px dashed #C6D8F5;
+  border-radius: 17px;
+  background: #F6F9FF;
+  color: #8198B7;
+  font-size: 13px;
+}
+
+.home-songs-grid,
+.home-playlists-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.home-song-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 12px;
+
+  border: 2px solid white;
+  border-radius: 19px;
+  background: #F5F8FF;
+
+  text-align: left;
+  box-shadow: 0 5px 15px rgba(83,109,157,.07);
+  transition: transform .2s ease;
+}
+
+.home-song-card:hover,
+.home-album-card:hover,
+.home-playlist-card:hover {
+  transform: translateY(-3px);
+}
+
+.home-song-cover {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  overflow: hidden;
+
+  border-radius: 13px;
+  background: linear-gradient(135deg, #B8D8FF, #B4A0DB);
+  color: white;
+  font-size: 28px;
+}
+
+.home-song-cover img,
+.home-album-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-song-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.home-song-info strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  color: #536D9D;
+}
+
+.home-song-info small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: #8198B7;
+}
+
+.home-play-symbol {
+  color: #8B78BC;
+  font-size: 16px;
+}
+
+.home-continue-card {
+  width: 100%;
+  background: linear-gradient(120deg, #E0ECFF, #EDE3FF);
+}
+
+.home-albums-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.home-album-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  padding: 12px;
+
+  border: 2px solid white;
+  border-radius: 19px;
+  background: #F5F8FF;
+  text-align: left;
+  transition: transform .2s ease;
+}
+
+.home-album-cover {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+
+  border-radius: 13px;
+  background: linear-gradient(135deg, #91B8EB, #B4A0DB);
+  color: white;
+  font-size: 38px;
+}
+
+.home-album-card strong,
+.home-album-card small {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.home-album-card strong {
+  font-size: 14px;
+  color: #536D9D;
+}
+
+.home-album-card small {
+  font-size: 12px;
+  color: #8198B7;
+}
+
+.home-playlist-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+
+  border: 2px solid white;
+  border-radius: 19px;
+  background: linear-gradient(135deg, #E5F0FF, #EEE5FF);
+  text-align: left;
+  transition: transform .2s ease;
+}
+
+.home-playlist-card > span {
+  font-size: 30px;
+  color: #8B78BC;
+}
+
+.home-playlist-card > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.home-playlist-card strong {
+  font-size: 14px;
+  color: #536D9D;
+  overflow-wrap: anywhere;
+}
+
+.home-playlist-card small {
+  font-size: 12px;
+  color: #8198B7;
+}
+
+@media (max-width: 650px) {
+  .home-songs-grid,
+  .home-playlists-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-albums-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #library-content.home-content {
+    padding: 15px;
+  }
+}
+
+/* ==========================================
+   CHRISLODY — FRUTIGER AERO EDITION
+   ========================================== */
+
+:root {
+  --blue: #52b9ec;
+  --light-blue: #d4f6ff;
+  --deep-blue: #175c91;
+  --lavender: #91d8f3;
+  --pink: #a3e8ef;
+  --mint: #58c9a0;
+  --text: #205779;
+  --muted: #648fa5;
+}
+
+/* CIELO Y ATMÓSFERA */
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 5%,
+      rgba(255,255,255,.95), transparent 45%),
+    radial-gradient(ellipse at 10% 45%,
+      rgba(255,255,255,.7), transparent 35%),
+    radial-gradient(ellipse at 90% 55%,
+      rgba(174,241,255,.65), transparent 35%),
+    linear-gradient(
+      180deg,
+      #58b9ec 0%,
+      #a4e4fb 35%,
+      #e3fbff 67%,
+      #8fd7b7 100%
+    );
+  background-attachment: fixed;
+}
+
+/* REFLEJOS SUAVES */
+
+body::before {
+  background:
+    radial-gradient(ellipse 28% 10% at 20% 20%,
+      rgba(255,255,255,.85), transparent),
+    radial-gradient(ellipse 35% 12% at 85% 38%,
+      rgba(255,255,255,.8), transparent);
+  filter: blur(22px);
+}
+
+body::after {
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.9) 2px, transparent 4px),
+    radial-gradient(circle, rgba(255,255,255,.55) 3px, transparent 6px);
+  background-size: 210px 240px, 330px 310px;
+  opacity: .55;
+}
+
+/* TIPOGRAFÍA */
+
+header h1 {
+  color: #f6ffff !important;
+  text-shadow:
+    0 2px 0 #2185b7,
+    0 4px 10px rgba(0,91,150,.45),
+    0 0 22px rgba(255,255,255,.9) !important;
+}
+
+.song-info h2,
+.library-header h2,
+.home-header h2,
+.stats-header h2,
+.home-section-title,
+.stats-ranking h3 {
+  color: #176497 !important;
+}
+
+/* PANELES DE CRISTAL */
+
+.player,
+.library {
+  position: relative;
+  background: linear-gradient(
+    155deg,
+    rgba(255,255,255,.84) 0%,
+    rgba(222,250,255,.67) 45%,
+    rgba(151,215,244,.57) 100%
+  );
+  border: 2px solid rgba(255,255,255,.95);
+  border-radius: 25px;
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.95),
+    inset 0 -4px 12px rgba(44,133,177,.12),
+    0 18px 45px rgba(15,99,151,.22);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+}
+
+/* PORTADA CON MARCO DE CRISTAL */
+
+.album-cover,
+.album-card-cover,
+.home-album-cover {
+  border: 4px solid rgba(255,255,255,.95);
+  background: linear-gradient(145deg, #b2f1ff, #4cafe4);
+  box-shadow:
+    inset 0 2px 8px rgba(255,255,255,.8),
+    0 8px 20px rgba(17,105,160,.25);
+}
+
+/* BOTONES ACUÁTICOS */
+
+.controls button,
+.add,
+nav button,
+.create-playlist,
+.playlist-option,
+.playlist-modal-actions button {
+  color: #175c91;
+  border: 1px solid rgba(255,255,255,.95);
+  background: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    #e7fbff 42%,
+    #9cdbf5 50%,
+    #5ab3e3 100%
+  );
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,.95),
+    inset 0 -2px 3px rgba(20,112,165,.18),
+    0 3px 7px rgba(27,109,155,.18);
+  transition: filter .2s, transform .2s;
+}
+
+.controls button:hover,
+.add:hover,
+nav button:hover,
+.create-playlist:hover,
+.playlist-option:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.controls #play {
+  background: linear-gradient(
+    to bottom,
+    #e8fff5 0%,
+    #a5f3cf 43%,
+    #4dcb9c 50%,
+    #219c83 100%
+  );
+  color: #fff;
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.9),
+    0 4px 10px rgba(22,132,112,.3);
+}
+
+nav button.active,
+.controls button.enabled,
+#repeat-button.enabled {
+  background: linear-gradient(
+    to bottom,
+    #d8fff1,
+    #80e1b8 48%,
+    #35b88d 51%,
+    #68d9ae
+  );
+  color: #125d65;
+  border-color: #eafff8;
+}
+
+/* BARRAS DE PROGRESO */
+
+input[type="range"] {
+  accent-color: #25b9b4;
+}
+
+/* BUSCADOR Y CONTENEDORES */
+
+.search-box,
+.placeholder,
+#library-content.stats-content,
+#library-content.home-content,
+.stats-card,
+.stats-ranking,
+.home-song-card,
+.home-album-card,
+.home-playlist-card,
+.home-empty {
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.89),
+    rgba(211,245,255,.74)
+  );
+  border: 1px solid rgba(255,255,255,.95);
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.9),
+    0 5px 15px rgba(26,111,162,.11);
+}
+
+/* FILAS DE CANCIONES */
+
+.song-row {
+  border-bottom-color: rgba(75,159,194,.18);
+}
+
+.song-row:hover,
+.song-row.selected {
+  background: rgba(132,222,240,.32);
+}
+
+/* ESTADÍSTICAS */
+
+.stats-progress-track {
+  background: #d0eef6;
+}
+
+.stats-progress-fill {
+  background: linear-gradient(
+    90deg,
+    #1e9fe2,
+    #3cced0,
+    #6ad69c
+  );
+}
+
+/* MENÚS Y VENTANAS EMERGENTES */
+
+.add-menu,
+.playlist-modal {
+  background: linear-gradient(
+    150deg,
+    #ffffff,
+    #d7f4ff 70%,
+    #b2e5f5
+  );
+  border: 2px solid white;
+  box-shadow: 0 14px 35px rgba(14,93,144,.25);
+}
+
+/* BARRA SUPERIOR ESTILO AERO */
+
+.chrislody-titlebar {
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,.9),
+    rgba(185,235,250,.9) 48%,
+    rgba(93,179,221,.92)
+  ) !important;
+  border-bottom: 1px solid rgba(255,255,255,.85);
+  -webkit-app-region: drag;
+}
+
+.chrislody-titlebar .titlebar-brand {
+  color: #176497 !important;
+  text-shadow: 0 1px 1px white !important;
+}
+
+.chrislody-titlebar .titlebar-controls {
+  -webkit-app-region: no-drag;
+}
+
+.chrislody-titlebar .titlebar-controls button {
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.75),
+    0 2px 5px rgba(20,90,135,.2);
+}
+
+#window-minimize {
+  background: linear-gradient(#eaffff,#59b6e7) !important;
+  color: #125b8d !important;
+}
+
+#window-maximize {
+  background: linear-gradient(#edfff4,#51c99c) !important;
+  color: #146d59 !important;
+}
+
+#window-close {
+  background: linear-gradient(#ffe9e9,#e97983) !important;
+  color: #87303c !important;
+}
+
+/* DECORACIÓN: MENOS DREAMCORE, MÁS AERO */
+
+.dream-mushroom,
+.dream-symbol {
+  display: none;
+}
+
+/* DETALLES DE ACCESIBILIDAD */
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #1688bb;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   CHRISLODY — BURBUJAS FRUTIGER AERO
+   ========================================== */
+
+.aero-bubbles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.aero-bubble {
+  position: absolute;
+  display: block;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(circle at 28% 23%,
+      rgba(255,255,255,.95) 0%,
+      rgba(255,255,255,.55) 8%,
+      transparent 24%),
+    radial-gradient(circle at 72% 78%,
+      rgba(47,190,235,.25),
+      transparent 55%),
+    radial-gradient(circle at 50% 50%,
+      rgba(255,255,255,.04),
+      rgba(255,255,255,.25) 75%,
+      rgba(255,255,255,.75) 100%);
+
+  border: 1px solid rgba(255,255,255,.75);
+
+  box-shadow:
+    inset -8px -10px 18px rgba(45,150,210,.16),
+    inset 5px 7px 15px rgba(255,255,255,.85),
+    0 8px 24px rgba(24,116,173,.13);
+
+  animation: aeroFloat 10s ease-in-out infinite alternate;
+}
+
+.bubble-1 {
+  width: 145px;
+  height: 145px;
+  top: 16%;
+  left: 2%;
+}
+
+.bubble-2 {
+  width: 85px;
+  height: 85px;
+  top: 45%;
+  right: 4%;
+  animation-delay: -3s;
+}
+
+.bubble-3 {
+  width: 50px;
+  height: 50px;
+  top: 72%;
+  left: 8%;
+  animation-delay: -5s;
+}
+
+.bubble-4 {
+  width: 115px;
+  height: 115px;
+  bottom: 5%;
+  right: 5%;
+  animation-delay: -7s;
+}
+
+.bubble-5 {
+  width: 42px;
+  height: 42px;
+  top: 10%;
+  right: 19%;
+  animation-delay: -2s;
+}
+
+.bubble-6 {
+  width: 65px;
+  height: 65px;
+  bottom: 25%;
+  left: 3%;
+  animation-delay: -4s;
+}
+
+@keyframes aeroFloat {
+  from {
+    transform: translateY(0) rotate(-8deg);
+  }
+
+  to {
+    transform: translateY(-22px) rotate(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aero-bubble {
+    animation: none;
+  }
+}
+body {
+  background:
+    linear-gradient(
+      rgba(184, 232, 255, .18),
+      rgba(129, 212, 226, .12)
+    ),
+    url("assets/aero-background.png")
+      center center / cover fixed no-repeat;
+}
+.player::before,
+.library::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 3%;
+  width: 94%;
+  height: 35px;
+
+  border-radius: 25px 25px 50% 50%;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,.48),
+    transparent
+  );
+
+  pointer-events: none;
+}
+/* Ajustes finales de legibilidad */
+
+:root {
+  --muted: #46748e;
+}
+
+.song-info p,
+.home-header p,
+.stats-header p,
+.stats-card small,
+.home-song-info small,
+.home-album-card small {
+  color: #46748e;
+}
+
+#current-time,
+#duration {
+  color: #326d91;
+  font-weight: 600;
+}
+
+/* MEOWSICA - BOTÓN REPRODUCIR ÁLBUM */
+
+.album-play-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin: 12px 0 20px;
+  padding: 12px 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 18px;
+
+  background: linear-gradient(
+    180deg,
+    #9eeaff 0%,
+    #54bde9 48%,
+    #238ecb 100%
+  );
+
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+
+  text-shadow: 0 1px 2px rgba(0, 55, 95, 0.4);
+
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.75),
+    0 4px 12px rgba(20, 110, 170, 0.25);
+
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.album-play-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.album-play-button:active {
+  transform: translateY(1px);
+}
+
+/* Botón para quitar álbumes */
+
+/* Ambos botones de álbum con el mismo diseño */
+.album-play-button,
+.album-remove-button,
+.album-restore-button {
+  padding: 12px 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+
+  background: linear-gradient(
+    180deg,
+    #a9edff 0%,
+    #56c5ee 45%,
+    #269bd1 100%
+  );
+
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+
+  cursor: pointer;
+  box-shadow: 0 5px 12px rgba(43, 132, 184, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.album-play-button:hover,
+.album-remove-button:hover,
+.album-restore-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(43, 132, 184, 0.35);
+}
+
+.album-play-button:active,
+.album-remove-button:active,
+.album-restore-button:active {
+  transform: translateY(0);
+}
+
+.album-remove-button {
+  margin-left: 10px;
+}
+/* ==========================================
+   MEOWSICA — BOTONES DE VENTANA RECTANGULARES
+   ========================================== */
+
+.chrislody-titlebar .titlebar-controls {
+  gap: 6px !important;
+}
+
+.chrislody-titlebar .titlebar-controls button {
+  width: 42px !important;
+  min-width: 42px !important;
+  height: 28px !important;
+  border-radius: 6px !important;
+}
+
+.chrislody-titlebar .titlebar-controls button:hover {
+  transform: none;
+  filter: brightness(1.1);
+}
+/* ==========================================
+   MEOWSICA — BOTONES DE VENTANA EN LA ESQUINA
+   ========================================== */
+
+.chrislody-titlebar .titlebar-controls {
+  top: 0 !important;
+  right: 0 !important;
+  height: 100% !important;
+  gap: 0 !important;
+}
+
+.chrislody-titlebar .titlebar-controls button {
+  width: 46px !important;
+  min-width: 46px !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.55) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+}
+
+.chrislody-titlebar .titlebar-controls button:hover {
+  transform: none;
+  filter: brightness(1.1);
+}
+/* ==========================================
+   MEOWSICA — VENTANA DE CARPETAS
+   (pegar al final de style.css)
+   ========================================== */
+
+.folder-manager {
+  max-width: 520px;
+  width: 90%;
+}
+
+.folder-manager-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+  margin: 12px 0;
+  scrollbar-width: thin;
+}
+
+.folder-manager-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.folder-manager-path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: #205577;
+}
+
+.folder-manager-row button {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 10px;
+  background: #f3a5be;
+  color: #536d9d;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.folder-manager-row button:hover {
+  filter: brightness(1.08);
+}
+/* ==========================================
+   MEOWSICA — AFINADO AERO (primera pasada)
+   Pegar al FINAL de style.css.
+   Cada bloque es independiente: si alguno no te
+   gusta, bórralo sin afectar a los demás.
+   ========================================== */
+
+
+/* 1) BARRAS DE PROGRESO Y VOLUMEN
+      Cristal aqua en vez de la pista gris oscura.
+      (el color de la parte llena lo pone renderer.js) */
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+  --fill: 0%;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: linear-gradient(
+    to right,
+    #46e0d0 0%,
+    #22b8e0 var(--fill),
+    rgba(255, 255, 255, 0.55) var(--fill),
+    rgba(176, 226, 246, 0.7) 100%
+  );
+  box-shadow:
+    inset 0 2px 3px rgba(20, 100, 150, 0.25),
+    0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -6px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #ffffff 0 16%,
+    #bff4ff 38%,
+    #38b8e6 100%
+  );
+  box-shadow:
+    0 2px 6px rgba(15, 99, 151, 0.4),
+    inset 0 -2px 3px rgba(20, 112, 165, 0.3);
+}
+
+input[type="range"]:hover::-webkit-slider-thumb {
+  filter: brightness(1.08);
+}
+
+
+/* 2) PANELES DE CRISTAL MÁS LIMPIOS
+      Menos saturación para que las manchas amarillas/verdes
+      del fondo no ensucien el vidrio. Un poco más de desenfoque. */
+
+.player,
+.library {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(214, 246, 255, 0.7) 45%,
+    rgba(150, 214, 243, 0.64) 100%
+  );
+  -webkit-backdrop-filter: blur(26px) saturate(112%);
+  backdrop-filter: blur(26px) saturate(112%);
+}
+
+
+/* 3) HONGOS DE CRISTAL
+      Los hongos estaban ocultos porque eran estilo "dreamcore".
+      Aquí vuelven como figuras de vidrio aqua, asomándose
+      por detrás de los paneles. */
+
+@media (min-width: 1150px) {
+  .dream-mushroom {
+    display: block !important;
+    width: 110px;
+    height: 130px;
+    opacity: 0.95;
+    filter: drop-shadow(0 12px 16px rgba(8, 78, 128, 0.35));
+  }
+
+  .mushroom-left {
+    left: calc(50% - 590px);
+    bottom: 6%;
+    top: auto;
+    right: auto;
+    transform: rotate(-10deg);
+  }
+
+  .mushroom-right {
+    right: calc(50% - 575px);
+    left: auto;
+    top: 30%;
+    bottom: auto;
+    transform: rotate(9deg) scale(0.85);
+  }
+
+  .mushroom-cap {
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    background:
+      radial-gradient(ellipse at 30% 24%, rgba(255, 255, 255, 0.95) 0 11%, transparent 12%),
+      radial-gradient(circle at 26% 58%, rgba(255, 255, 255, 0.7) 0 7px, transparent 8px),
+      radial-gradient(circle at 68% 38%, rgba(255, 255, 255, 0.65) 0 8px, transparent 9px),
+      radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.6) 0 5px, transparent 6px),
+      linear-gradient(160deg, #a6f3ff 0%, #3cb8e8 60%, #1a86c8 100%);
+    box-shadow:
+      inset 0 -8px 14px rgba(0, 90, 150, 0.35),
+      inset 0 4px 8px rgba(255, 255, 255, 0.7);
+  }
+
+  .mushroom-stem {
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.95),
+      rgba(208, 242, 253, 0.85) 50%,
+      rgba(158, 214, 240, 0.85)
+    );
+    box-shadow: inset 0 -6px 10px rgba(30, 120, 170, 0.25);
+  }
+}
