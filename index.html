@@ -9,6 +9,36 @@
 </head>
 
 <body>
+
+<!-- DEGRADADOS DE GEL PARA LOS ICONOS (no borrar) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gel-blue" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22">
+      <stop offset="0" stop-color="#8fe3ff"/>
+      <stop offset=".47" stop-color="#2a9be8"/>
+      <stop offset=".53" stop-color="#0b5fb5"/>
+      <stop offset="1" stop-color="#2f9fe8"/>
+    </linearGradient>
+    <linearGradient id="gel-white" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".47" stop-color="#eafffa"/>
+      <stop offset=".53" stop-color="#c4f4e6"/>
+      <stop offset="1" stop-color="#f4fffb"/>
+    </linearGradient>
+    <linearGradient id="gel-gold" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22">
+      <stop offset="0" stop-color="#fff4b8"/>
+      <stop offset=".47" stop-color="#ffd23f"/>
+      <stop offset=".53" stop-color="#f0a00c"/>
+      <stop offset="1" stop-color="#ffd966"/>
+    </linearGradient>
+    <linearGradient id="gel-pink" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22">
+      <stop offset="0" stop-color="#ffd3e4"/>
+      <stop offset=".47" stop-color="#ff74a8"/>
+      <stop offset=".53" stop-color="#e03a82"/>
+      <stop offset="1" stop-color="#ff8dbb"/>
+    </linearGradient>
+  </defs>
+</svg>
   <div class="aero-bubbles" aria-hidden="true">
   <span class="aero-bubble bubble-1"></span>
   <span class="aero-bubble bubble-2"></span>
@@ -38,21 +68,21 @@
       id="window-minimize"
       aria-label="Minimizar ventana"
       title="Minimizar"
-    >─</button>
+    ><span data-icon="win-min" data-size="14"></span></button>
 
     <button
       type="button"
       id="window-maximize"
       aria-label="Maximizar ventana"
       title="Maximizar"
-    >□</button>
+    ><span data-icon="win-max" data-size="14"></span></button>
 
     <button
       type="button"
       id="window-close"
       aria-label="Cerrar ventana"
       title="Cerrar"
-    >×</button>
+    ><span data-icon="win-close" data-size="14"></span></button>
 
   </div>
 
@@ -129,7 +159,7 @@
           <span id="duration">0:00</span>
 
           <div class="volume">
-            <span>♫</span>
+            <span data-icon="volume" data-size="18"></span>
 
             <input
               type="range"
@@ -146,51 +176,23 @@
         <div class="controls">
 
           
-<button id="shuffle" title="Aleatorio">
-  <svg
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
-  >
-    <path d="m18 14 4 4-4 4"/>
-    <path d="m18 2 4 4-4 4"/>
-    <path d="M2 18h2.5a6 6 0 0 0 5-3l5-8a6 6 0 0 1 5-3H22"/>
-    <path d="M2 6h2.5a6 6 0 0 1 5 3l1 1.5"/>
-    <path d="m14 14 .5 1a6 6 0 0 0 5 3H22"/>
-  </svg>
-</button>
+<button id="shuffle" title="Aleatorio" aria-label="Aleatorio"><span data-icon="shuffle" data-size="22"></span></button>
 
 
-          <button id="previous" title="Anterior">
-            ⏮
-          </button>
+          <button id="previous" title="Anterior" aria-label="Anterior"><span data-icon="previous" data-size="22"></span></button>
 
-          <button id="play" class="play" title="Reproducir">
-            ▶
-          </button>
+          <button id="play" class="play" title="Reproducir" aria-label="Reproducir"><span data-icon="play" data-size="26"></span></button>
 
-          <button id="next" title="Siguiente">
-            ⏭
-          </button>
+          <button id="next" title="Siguiente" aria-label="Siguiente"><span data-icon="next" data-size="22"></span></button>
 
-          <button id="favorite" title="Favorito">
-            ♡
-          </button>
+          <button id="favorite" title="Favorito" aria-label="Favorito"><span data-icon="heart" data-size="22"></span></button>
 
         </div>
 
       </div>
 
       <!-- PORTADA A LA DERECHA -->
-      <div class="album-cover" id="album-cover">
-        ♫
-      </div>
+      <div class="album-cover" id="album-cover"><span data-icon="music" data-size="64"></span></div>
 
     </section>
 
@@ -211,7 +213,7 @@
     aria-label="Agregar música"
     aria-expanded="false"
   >
-    ＋
+    <span data-icon="plus" data-size="22"></span>
   </button>
 
   <div class="add-menu" id="add-menu" hidden>
@@ -219,15 +221,15 @@
     <p class="add-menu-title">✧ Agregar música</p>
 
     <button id="add-songs-option" type="button">
-      ♫ Agregar canciones
+      <span data-icon="music" data-size="16"></span> Agregar canciones
     </button>
 
     <button id="add-folder-option" type="button">
-      📁 Agregar carpeta
+      <span data-icon="folder" data-size="16"></span> Agregar carpeta
     </button>
 
     <button id="remove-folder-option" type="button">
-      🗑 Quitar carpeta
+      <span data-icon="trash" data-size="16"></span> Quitar carpeta
     </button>
 
   </div>
@@ -240,7 +242,7 @@
       <!-- BUSCADOR -->
       <div class="search-box">
 
-        <span>⌕</span>
+        <span data-icon="search" data-size="18"></span>
 
         <input
           type="search"

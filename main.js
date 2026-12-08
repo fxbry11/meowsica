@@ -609,6 +609,35 @@ ipcMain.handle('remove-music-folder', async (_event, folder) => {
   return settings;
 });
 
+// GUARDAR LA TARJETA DEL WRAPPED COMO IMAGEN
+
+ipcMain.handle('save-wrapped-image', async (event, rect) => {
+  const win = BrowserWindow.fromWebContents(event.sender);
+
+  if (!win || !rect) return false;
+
+  const area = {
+    x: Math.max(0, Math.round(Number(rect.x) || 0)),
+    y: Math.max(0, Math.round(Number(rect.y) || 0)),
+    width: Math.max(1, Math.round(Number(rect.width) || 1)),
+    height: Math.max(1, Math.round(Number(rect.height) || 1))
+  };
+
+  const image = await win.webContents.capturePage(area);
+
+  const result = await dialog.showSaveDialog(win, {
+    title: 'Guardar tu Wrapped ♡',
+    defaultPath: path.join(app.getPath('pictures'), 'meowsica-wrapped.png'),
+    filters: [{ name: 'Imagen PNG', extensions: ['png'] }]
+  });
+
+  if (result.canceled || !result.filePath) return false;
+
+  await fs.writeFile(result.filePath, image.toPNG());
+
+  return true;
+});
+
 // CONTROLES DE LA VENTANA PERSONALIZADA
 
 ipcMain.on('window-minimize', (event) => {

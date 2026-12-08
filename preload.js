@@ -28,6 +28,9 @@ contextBridge.exposeInMainWorld('chrislody', {
   closeWindow: () =>
     ipcRenderer.send('window-close'),
 
+  saveWrappedImage: (rect) =>
+    ipcRenderer.invoke('save-wrapped-image', rect),
+
   updateDiscordSong: (song) =>
     ipcRenderer.send('discord-update-song', song)
 });
